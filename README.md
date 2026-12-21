@@ -46,7 +46,7 @@ Extensive experiments on five real-world datasets and five synthetic datasets us
 
 ### 3. Training & Evaluation
 
-The [experiment scripts](scripts/TransMamba) cover all ten datasets. Run the following commands for the five real-world datasets.
+**Real-world datasets**
 
 ```bash
 bash ./scripts/TransMamba/SMAP.sh
@@ -54,6 +54,16 @@ bash ./scripts/TransMamba/MSL.sh
 bash ./scripts/TransMamba/PSM.sh
 bash ./scripts/TransMamba/SMD.sh
 bash ./scripts/TransMamba/SWaT.sh
+```
+
+**Synthetic datasets (TODS)**
+
+```bash
+bash ./scripts/TransMamba/global.sh
+bash ./scripts/TransMamba/contextual.sh
+bash ./scripts/TransMamba/shapelet.sh
+bash ./scripts/TransMamba/seasonal.sh
+bash ./scripts/TransMamba/trend.sh
 ```
 
 ## Contact

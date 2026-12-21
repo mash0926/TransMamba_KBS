@@ -139,5 +139,5 @@ def get_loader_segment(data_path, batch_size, win_size=100, step=1, mode='train'
                              batch_size=batch_size,
                              shuffle=mode == 'train',
                              num_workers=0,
-                             drop_last=mode in ('train', 'val') and len(dataset) % batch_size == 1)
+                             drop_last=mode in ('train', 'val'))
     return data_loader

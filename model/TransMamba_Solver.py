@@ -91,21 +91,19 @@ class TransMamba_Solver(object):
     @torch.no_grad()
     def vali(self, vali_loader):
         self.model.eval()
-        loss_1 = loss_2 = discrepancy = 0.0
-        count = 0
+        loss_1, loss_2, discrepancy = [], [], []
         with torch.random.fork_rng():
             torch.manual_seed(self.config.seed)
             for input_data, _ in vali_loader:
                 inputs = input_data.float().to(self.device)
                 loss_T, loss_F, con_dis = self.get_loss(inputs)
-                batch = inputs.size(0)
-                loss_1 += loss_T.item() * batch
-                loss_2 += loss_F.item() * batch
-                discrepancy += con_dis.item() * batch
-                count += batch
+                loss_1.append(loss_T.item())
+                loss_2.append(loss_F.item())
+                discrepancy.append(con_dis.item())
 
-        vali_loss1, vali_loss2 = loss_1 / count, loss_2 / count
-        print(f'Validation loss: {vali_loss1 + vali_loss2:.6f}, ConDis: {discrepancy / count:.6f}')
+        vali_loss1 = np.average(loss_1)
+        vali_loss2 = np.average(loss_2)
+        print(f'Validation loss: {vali_loss1 + vali_loss2:.6f}, ConDis: {np.average(discrepancy):.6f}')
         return vali_loss1, vali_loss2
 
     def train(self, setting):

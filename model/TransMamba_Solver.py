@@ -32,6 +32,7 @@ def normalize_attention(attention):
 def consistency_loss(high_attention, low_attention):
     high_loss = low_loss = 0.0
     for high, low in zip(high_attention, low_attention):
+        high = normalize_attention(high)
         low = normalize_attention(low)
         high_loss += my_kl_loss(high, low.detach()).mean() + my_kl_loss(low.detach(), high).mean()
         low_loss += my_kl_loss(low, high.detach()).mean() + my_kl_loss(high.detach(), low).mean()
@@ -150,9 +151,10 @@ class TransMamba_Solver(object):
             recon_score = torch.softmax(torch.mean((inputs - outputs) ** 2, dim=-1), dim=-1)
             high_loss = low_loss = 0.0
             for high, low in zip(high_attention, low_attention):
-                norm_low_attention = normalize_attention(low)
-                high_loss += my_kl_loss(high, norm_low_attention) * temperature
-                low_loss += my_kl_loss(norm_low_attention, high) * temperature
+                high = normalize_attention(high)
+                low = normalize_attention(low)
+                high_loss += my_kl_loss(high, low) * temperature
+                low_loss += my_kl_loss(low, high) * temperature
 
             sim_dis = torch.softmax(-high_loss - low_loss, dim=-1)
             score = sim_dis + recon_score

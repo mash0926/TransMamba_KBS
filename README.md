@@ -46,6 +46,9 @@ Extensive experiments on five real-world datasets and five synthetic datasets us
 
 ### 3. Training & Evaluation
 
+- We provide experiment scripts for all benchmarks under `./scripts`.\
+  You can reproduce the results by running the following commands:
+
 **Real-world datasets**
 
 ```bash
@@ -57,6 +60,8 @@ bash ./scripts/TransMamba/SWaT.sh
 ```
 
 **Synthetic datasets (TODS)**
+
+The five synthetic datasets generated with TODS cover point-wise anomalies (global and contextual) and pattern-wise anomalies (shapelet, seasonal, and trend). Place each dataset in `./dataset/synthetic_datasets/<type>_anomaly/`.
 
 ```bash
 bash ./scripts/TransMamba/global.sh
